@@ -129,7 +129,7 @@ async def test_eco_preset_and_humidity(hass, fake_client):
     assert client.last_write("eco_mode_state").ecoMode == 2  # MANUAL_ECO
     assert hass.states.get(f"climate.{T1}_thermostat").attributes["preset_mode"] == "eco"
     await call(hass, "climate", "set_humidity", f"climate.{T1}_thermostat", humidity=47)
-    assert client.last_write("humidity_control_settings").targetHumidity.value == 45  # app's 5% steps
+    assert client.last_write("humidity_control_settings").targetHumidity.value == 47
 
 
 async def test_target_sensor_select_writes(hass, fake_client):

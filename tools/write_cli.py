@@ -489,7 +489,7 @@ def main() -> int:
     fan.add_argument("--fan-duration", type=parse_duration, help="set the remembered run length")
     other = parser.add_argument_group("humidity, target sensor, eco")
     other.add_argument("--humidity", type=int, metavar="PERCENT",
-                       help=f"target humidity {HUMIDITY_MIN}-{HUMIDITY_MAX}%% in steps of 5")
+                       help=f"target humidity {HUMIDITY_MIN}-{HUMIDITY_MAX}%% (whole percent)")
     other.add_argument("--sensor", metavar="NAME", help="'thermostat', 'schedule', or a paired sensor's name")
     other.add_argument("--eco", choices=("on", "off"))
     other.add_argument("--pair-sensor", metavar="NAME", help="pair a remote sensor with this thermostat")

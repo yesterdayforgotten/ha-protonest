@@ -315,9 +315,11 @@ def set_fan_run_duration(duration_s: int) -> Callable[[hvac_pb2.FanControlSettin
 
 # --- Humidity -------------------------------------------------------------------
 
-# The Nest app's range and step (observed 2026-10-04). Only meaningful on a
-# thermostat with a humidifier or dehumidifier (HvacEquipmentCapabilitiesTrait).
-HUMIDITY_MIN, HUMIDITY_MAX, HUMIDITY_STEP = 10, 60, 5
+# The Nest app's range (observed 2026-10-04). The app steps by 5%, but the
+# thermostat accepts and keeps any whole percent (38% verified 2026-11-30). Only
+# meaningful on a thermostat with a humidifier or dehumidifier
+# (HvacEquipmentCapabilitiesTrait).
+HUMIDITY_MIN, HUMIDITY_MAX, HUMIDITY_STEP = 10, 60, 1
 
 
 def set_target_humidity(percent: int) -> Callable[[hvac_pb2.HumidityControlSettingsTrait], None]:
@@ -328,7 +330,7 @@ def set_target_humidity(percent: int) -> Callable[[hvac_pb2.HumidityControlSetti
         or percent % HUMIDITY_STEP
     ):
         raise ValueError(
-            f"humidity must be {HUMIDITY_MIN}-{HUMIDITY_MAX}% in steps of {HUMIDITY_STEP}"
+            f"humidity must be a whole percent from {HUMIDITY_MIN} to {HUMIDITY_MAX}"
         )
 
     def mutate(trait: hvac_pb2.HumidityControlSettingsTrait) -> None:

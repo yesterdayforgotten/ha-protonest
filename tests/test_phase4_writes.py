@@ -108,8 +108,8 @@ def test_app_eco_writes_reproduced(capture):
 # --- Validation and edge cases -------------------------------------------------
 
 
-@pytest.mark.parametrize("bad", [5, 65, 42, 40.0])
-def test_humidity_outside_app_range_or_step_is_refused(bad):
+@pytest.mark.parametrize("bad", [5, 9, 61, 65, 40.0, 42.5])
+def test_humidity_outside_range_or_not_whole_is_refused(bad):
     with pytest.raises(ValueError):
         set_target_humidity(bad)
 
@@ -171,3 +171,10 @@ def test_app_setpoint_and_mode_writes_reproduced(capture):
         assert mutated(old, mutate) == expected
     # night 1: -1F and back, off and on; night 2: our two writes, another thermostat +1F
     assert kinds.count("mode") == 2 and kinds.count("setpoint") >= 5
+
+
+@pytest.mark.parametrize("good", [10, 38, 42, 60])
+def test_humidity_any_whole_percent_is_accepted(good):
+    trait = hvac_pb2.HumidityControlSettingsTrait()
+    set_target_humidity(good)(trait)
+    assert trait.targetHumidity.value == good
